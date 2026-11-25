@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}AI Malicious File Detection System{% endblock %}
+{% block content %}
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">AI-POWERED FILE SECURITY</div>
+    <h1>AI Malicious File<br><span>Detection System</span></h1>
+    <p>Analyze potentially harmful files using machine-learning based static file analysis, with secure user accounts and a detailed scan dashboard.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('login') }}">Login</a>
+      <a class="button secondary" href="{{ url_for('register') }}">Register</a>
+    </div>
+    <p class="fine-print">File scanning is available only after authentication.</p>
+  </div>
+  <div class="hero-card">
+    <div class="window-top"><span></span><span></span><span></span></div>
+    <div class="mini-label">ANALYSIS OVERVIEW</div>
+    <div class="mini-result">
+      <div class="shield">✓</div>
+      <div><strong>Static analysis</strong><small>No file execution</small></div>
+    </div>
+    <div class="mini-row"><span>File characteristics</span><b>Analyzed</b></div>
+    <div class="mini-row"><span>ML classification</span><b>Enabled</b></div>
+    <div class="mini-row"><span>Scan history</span><b>Stored</b></div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="section-heading">
+    <div class="eyebrow">ABOUT THE SYSTEM</div>
+    <h2>A clear, data-driven approach to file analysis.</h2>
+    <p>The system extracts measurable file characteristics and passes them to a trained classification model. Results are stored against the authenticated user's account for later review.</p>
+  </div>
+  <div class="cards three">
+    <article class="info-card"><div class="icon">AI</div><h3>Machine Learning</h3><p>A supervised classifier uses extracted file features to classify files as Safe, Suspicious, or Harmful.</p></article>
+    <article class="info-card"><div class="icon">↗</div><h3>Risk Visibility</h3><p>Every completed analysis includes a prediction, confidence value, risk level, and relevant feature details.</p></article>
+    <article class="info-card"><div class="icon">DB</div><h3>Persistent Records</h3><p>User accounts, scan results, and extracted feature summaries are stored in MySQL.</p></article>
+  </div>
+</section>
+
+<section id="how-it-works" class="section light-section">
+  <div class="section-heading center">
+    <div class="eyebrow">HOW IT WORKS</div>
+    <h2>Four simple stages</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><span>01</span><h3>Authenticate</h3><p>Register or log in to access the protected application.</p></div>
+    <div class="step"><span>02</span><h3>Upload</h3><p>Choose a supported file from the Scan File page.</p></div>
+    <div class="step"><span>03</span><h3>Analyze</h3><p>Static characteristics are extracted and sent to the ML model.</p></div>
+    <div class="step"><span>04</span><h3>Review</h3><p>View the classification and keep it in your scan history.</p></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Understand your file analysis activity.</h2>
+  <p>Create an account to access your private dashboard and scan history.</p>
+  <a class="button primary" href="{{ url_for('register') }}">Create an account</a>
+</section>
+</main>
+{% endblock %}

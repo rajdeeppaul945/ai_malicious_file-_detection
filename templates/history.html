@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Scan History | AI Malicious File Detection{% endblock %}
+{% block content %}
+<main class="app-page">
+  <div class="page-heading"><div><div class="eyebrow">HISTORY</div><h1>Scan history</h1><p>All completed analyses for your account.</p></div><a class="button primary" href="{{ url_for('scan') }}">+ Scan File</a></div>
+  <div class="panel">
+    {% if rows %}
+    <div class="table-wrap"><table><thead><tr><th>File</th><th>Type</th><th>Result</th><th>Confidence</th><th>Risk</th><th>Date</th><th></th></tr></thead><tbody>
+    {% for row in rows %}
+    <tr><td>{{ row.file_name }}</td><td>{{ row.file_type }}</td><td><span class="badge {{ row.prediction|lower }}">{{ row.prediction }}</span></td><td>{{ row.confidence }}%</td><td>{{ row.risk_level }}</td><td>{{ row.scan_date.strftime('%d %b %Y, %I:%M %p') }}</td><td><a class="table-link" href="{{ url_for('result', scan_id=row.id) }}">Details</a></td></tr>
+    {% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty"><h3>No scan history</h3><p>Run a file analysis to create your first record.</p></div>{% endif %}
+  </div>
+</main>
+{% endblock %}

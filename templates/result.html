@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Analysis Result | AI Malicious File Detection{% endblock %}
+{% block content %}
+<main class="app-page narrow">
+  <div class="page-heading"><div><div class="eyebrow">ANALYSIS RESULT</div><h1>{{ scan.file_name }}</h1><p>Completed {{ scan.scan_date.strftime('%d %b %Y, %I:%M %p') }}</p></div><a class="button secondary" href="{{ url_for('scan') }}">Analyze another</a></div>
+  <div class="result-hero {{ scan.prediction|lower }}">
+    <div class="result-symbol">{% if scan.prediction == 'SAFE' %}✓{% elif scan.prediction == 'SUSPICIOUS' %}!{% else %}×{% endif %}</div>
+    <div><span>MODEL CLASSIFICATION</span><h2>{{ scan.prediction }}</h2><p>This is a machine-learning classification based on extracted static features, not proof of malware.</p></div>
+    <div class="confidence"><strong>{{ scan.confidence }}%</strong><span>confidence</span></div>
+  </div>
+  <section class="feature-grid">
+    <div class="feature"><span>Risk level</span><b>{{ scan.risk_level }}</b></div>
+    <div class="feature"><span>File type</span><b>{{ scan.file_type }}</b></div>
+    <div class="feature"><span>File size</span><b>{{ '%.1f'|format(scan.file_size/1024) }} KB</b></div>
+    <div class="feature"><span>Entropy</span><b>{{ scan.entropy }}</b></div>
+    <div class="feature"><span>PE sections</span><b>{{ scan.pe_section_count }}</b></div>
+    <div class="feature"><span>PE imports</span><b>{{ scan.pe_import_count }}</b></div>
+    <div class="feature"><span>MZ header</span><b>{{ 'Yes' if scan.has_mz_header else 'No' }}</b></div>
+    <div class="feature"><span>Printable ratio</span><b>{{ '%.2f'|format(scan.printable_ratio) }}</b></div>
+  </section>
+  <div class="result-actions"><a class="button primary" href="{{ url_for('dashboard') }}">Back to Dashboard</a><a class="button secondary" href="{{ url_for('history') }}">View History</a></div>
+</main>
+{% endblock %}

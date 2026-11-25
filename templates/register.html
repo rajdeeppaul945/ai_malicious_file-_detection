@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Register | AI Malicious File Detection{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <div class="auth-card">
+    <a class="back-link" href="{{ url_for('index') }}">← Back to Home</a>
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="auth-logo">
+    <div class="eyebrow">CREATE ACCOUNT</div>
+    <h1>Create your account</h1>
+    <p class="auth-subtitle">Create a secure account to use the protected analysis dashboard.</p>
+    <form method="post" class="form">
+      <label>Full Name</label>
+      <input type="text" name="full_name" required placeholder="Your full name">
+      <label>Username</label>
+      <input type="text" name="username" required placeholder="Choose a username">
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="you@example.com">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input id="registerPassword" type="password" name="password" autocomplete="new-password" required minlength="6" placeholder="Create a password">
+        <button type="button" class="eye-btn" data-toggle-password="registerPassword" aria-label="Show password">◉</button>
+      </div>
+      <label>Confirm Password</label>
+      <div class="password-wrap">
+        <input id="confirmPassword" type="password" name="confirm_password" autocomplete="new-password" required minlength="6" placeholder="Repeat your password">
+        <button type="button" class="eye-btn" data-toggle-password="confirmPassword" aria-label="Show password">◉</button>
+      </div>
+      <button class="button primary full" type="submit">Create Account</button>
+    </form>
+    <p class="switch-auth">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+</main>
+{% endblock %}

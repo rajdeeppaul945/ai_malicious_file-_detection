@@ -1,0 +1,10 @@
+Flask
+mysql-connector-python
+Werkzeug
+pandas
+numpy
+scikit-learn>=1.9.0
+joblib
+openpyxl
+pefile
+nltk

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Scan File | AI Malicious File Detection{% endblock %}
+{% block content %}
+<main class="app-page narrow">
+  <div class="page-heading"><div><div class="eyebrow">FILE ANALYSIS</div><h1>Analyze a file</h1><p>Static analysis only. The uploaded file is not executed.</p></div></div>
+  <div class="upload-card">
+    <form method="post" enctype="multipart/form-data" id="scanForm">
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <input type="file" name="file" id="fileInput" style="display:none">
+        <div class="upload-icon">↑</div>
+        <h2>Choose a file</h2>
+        <p>Click to browse or drag a file here</p>
+        <small>Maximum 20 MB • EXE, DLL, PDF, DOCX, ZIP, Scripts and document types</small>
+        <strong id="fileName">No file selected</strong>
+      </label>
+      <button class="button primary full" type="submit" id="analyzeBtn">Analyze File</button>
+    </form>
+    <div class="security-note"><b>Safety note</b><span>The application performs static feature extraction and does not execute uploaded files.</span></div>
+  </div>
+</main>
+{% endblock %}

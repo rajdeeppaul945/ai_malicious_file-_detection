@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AI Malicious File Detection{% endblock %}
+{% block content %}
+<main class="app-page">
+  <div class="page-heading">
+    <div><div class="eyebrow">DASHBOARD</div><h1>Good to see you, {{ session['user']['full_name'].split()[0] }}</h1><p>Overview of your file analysis activity.</p></div>
+    <a class="button primary" href="{{ url_for('scan') }}">+ Scan File</a>
+  </div>
+  <section class="stats-grid">
+    <div class="stat-card"><span>Total Files Scanned</span><strong>{{ total }}</strong><small>All completed analyses</small></div>
+    <div class="stat-card"><span>Safe</span><strong>{{ safe }}</strong><small>Low-risk classifications</small></div>
+    <div class="stat-card"><span>Suspicious</span><strong>{{ suspicious }}</strong><small>Needs attention</small></div>
+    <div class="stat-card"><span>Harmful</span><strong>{{ harmful }}</strong><small>High-risk classifications</small></div>
+  </section>
+  <section class="dashboard-grid">
+    <div class="panel">
+      <div class="panel-head"><h2>Recent scans</h2><a href="{{ url_for('history') }}">View all</a></div>
+      {% if recent %}
+      <div class="table-wrap"><table><thead><tr><th>File</th><th>Result</th><th>Confidence</th><th>Date</th></tr></thead><tbody>
+      {% for row in recent %}
+      <tr><td>{{ row.file_name }}</td><td><span class="badge {{ row.prediction|lower }}">{{ row.prediction }}</span></td><td>{{ row.confidence }}%</td><td>{{ row.scan_date.strftime('%d %b %Y') }}</td></tr>
+      {% endfor %}
+      </tbody></table></div>
+      {% else %}
+      <div class="empty"><h3>No scans yet</h3><p>Your completed analyses will appear here.</p><a class="button secondary" href="{{ url_for('scan') }}">Scan your first file</a></div>
+      {% endif %}
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Quick actions</h2></div>
+      <a class="action-card" href="{{ url_for('scan') }}"><span>+</span><div><b>Analyze a file</b><small>Upload a supported file for static analysis.</small></div></a>
+      <a class="action-card" href="{{ url_for('history') }}"><span>↗</span><div><b>Open scan history</b><small>Review your previous analysis records.</small></div></a>
+    </div>
+  </section>
+</main>
+{% endblock %}

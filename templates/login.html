@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Login | AI Malicious File Detection{% endblock %}
+{% block content %}
+<main class="auth-page">
+  <div class="auth-card">
+    <a class="back-link" href="{{ url_for('index') }}">← Back to Home</a>
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="auth-logo">
+    <div class="eyebrow">SECURE ACCESS</div>
+    <h1>Welcome back</h1>
+    <p class="auth-subtitle">Sign in to access your file analysis dashboard.</p>
+    <form method="post" class="form">
+      <label>Username or Email</label>
+      <input type="text" name="identity" autocomplete="username" required placeholder="Enter username or email">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input id="loginPassword" type="password" name="password" autocomplete="current-password" required placeholder="Enter password">
+        <button type="button" class="eye-btn" data-toggle-password="loginPassword" aria-label="Show password">◉</button>
+      </div>
+      <button class="button primary full" type="submit">Sign In</button>
+    </form>
+    <p class="switch-auth">Don't have an account? <a href="{{ url_for('register') }}">Register</a></p>
+  </div>
+</main>
+{% endblock %}
